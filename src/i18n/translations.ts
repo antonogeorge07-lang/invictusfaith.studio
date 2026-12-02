@@ -22,7 +22,7 @@ export const languageNames: Record<Language, string> = {
 export const translations: Partial<Record<Language, Record<string, string>>> = { en };
 
 const loaders: Record<Language, () => Promise<{ default: Record<string, string> }>> = {
-  en: () => import('./locales/en'),
+  en: () => Promise.resolve({ default: en }),
   es: () => import('./locales/es'),
   ru: () => import('./locales/ru'),
   hu: () => import('./locales/hu'),
