@@ -230,40 +230,40 @@ export function InboxBody() {
         <div className="glass-card rounded-2xl p-4 border border-white/10">
           <div className="flex flex-col lg:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-primary-foreground/40" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
               <Input placeholder="Search title, description, name, email..."
                 value={search} onChange={(e) => setSearch(e.target.value)}
-                className="pl-10 bg-white/5 border-white/10 text-primary-foreground" />
+                className="pl-10 bg-white/5 border-white/10 text-white" />
               {search && (
-                <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-primary-foreground/40 hover:text-primary-foreground">
+                <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white">
                   <X className="w-4 h-4" />
                 </button>
               )}
             </div>
             <div className="grid grid-cols-2 lg:flex gap-2">
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="lg:w-[140px] bg-white/5 border-white/10 text-primary-foreground"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="lg:w-[140px] bg-white/5 border-white/10 text-white"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All status</SelectItem>
                   {STATUSES.map(s => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
                 </SelectContent>
               </Select>
               <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-                <SelectTrigger className="lg:w-[140px] bg-white/5 border-white/10 text-primary-foreground"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="lg:w-[140px] bg-white/5 border-white/10 text-white"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All priority</SelectItem>
                   {PRIORITIES.map(p => <SelectItem key={p} value={p} className="capitalize">{p}</SelectItem>)}
                 </SelectContent>
               </Select>
               <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                <SelectTrigger className="lg:w-[140px] bg-white/5 border-white/10 text-primary-foreground"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="lg:w-[140px] bg-white/5 border-white/10 text-white"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All categories</SelectItem>
                   {CATEGORIES.map(c => <SelectItem key={c} value={c}>{CATEGORY_LABEL[c]}</SelectItem>)}
                 </SelectContent>
               </Select>
               <Select value={sortBy} onValueChange={(v: any) => setSortBy(v)}>
-                <SelectTrigger className="lg:w-[140px] bg-white/5 border-white/10 text-primary-foreground"><Filter className="w-3 h-3 mr-1" /><SelectValue /></SelectTrigger>
+                <SelectTrigger className="lg:w-[140px] bg-white/5 border-white/10 text-white"><Filter className="w-3 h-3 mr-1" /><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="date">Newest first</SelectItem>
                   <SelectItem value="priority">By priority</SelectItem>
@@ -278,10 +278,10 @@ export function InboxBody() {
           {selectedIds.size > 0 && (
             <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
               className="glass-card rounded-2xl px-4 py-3 border border-accent/30 flex flex-wrap items-center gap-3">
-              <span className="text-primary-foreground text-sm">{selectedIds.size} selected</span>
+              <span className="text-white text-sm">{selectedIds.size} selected</span>
               <div className="flex flex-wrap gap-2 ml-auto">
                 <Select onValueChange={(v: Status) => bulkUpdateStatus(v)}>
-                  <SelectTrigger className="w-[160px] bg-white/5 border-white/10 text-primary-foreground h-9">
+                  <SelectTrigger className="w-[160px] bg-white/5 border-white/10 text-white h-9">
                     <SelectValue placeholder="Set status..." />
                   </SelectTrigger>
                   <SelectContent>
@@ -291,25 +291,25 @@ export function InboxBody() {
                 <Button size="sm" variant="outline" onClick={bulkDelete} className="border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20">
                   <Trash2 className="w-3 h-3 mr-1" /> Delete
                 </Button>
-                <Button size="sm" variant="outline" onClick={() => setSelectedIds(new Set())} className="border-white/10 bg-white/5 text-primary-foreground">Clear</Button>
+                <Button size="sm" variant="outline" onClick={() => setSelectedIds(new Set())} className="border-white/10 bg-white/5 text-white">Clear</Button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
         {loading ? (
-          <div className="text-primary-foreground/60 text-center py-12">Loading...</div>
+          <div className="text-white/60 text-center py-12">Loading...</div>
         ) : filtered.length === 0 ? (
           <div className="glass-card rounded-2xl p-12 border border-white/10 text-center">
-            <MessageSquare className="w-10 h-10 mx-auto mb-3 text-primary-foreground/30" />
-            <p className="text-primary-foreground/60">No requests match your filters.</p>
+            <MessageSquare className="w-10 h-10 mx-auto mb-3 text-white/30" />
+            <p className="text-white/60">No requests match your filters.</p>
           </div>
         ) : (
           <div className="glass-card rounded-2xl border border-white/10 overflow-hidden">
             <div className="px-4 py-3 border-b border-white/10 flex items-center gap-3 bg-white/[0.02]">
               <input type="checkbox" checked={allSelected} onChange={toggleAll}
                 className="w-4 h-4 rounded border-white/20 bg-white/5 accent-accent" />
-              <span className="text-xs text-primary-foreground/50 uppercase tracking-wider">
+              <span className="text-xs text-white/50 uppercase tracking-wider">
                 {filtered.length} request{filtered.length !== 1 ? 's' : ''}
               </span>
             </div>
@@ -326,13 +326,13 @@ export function InboxBody() {
                         <div className="flex items-center gap-2 flex-wrap mb-1">
                           <span className={`text-[10px] uppercase px-1.5 py-0.5 rounded border ${STATUS_COLOR[r.status]}`}>{STATUS_LABEL[r.status]}</span>
                           <span className={`text-[10px] uppercase px-1.5 py-0.5 rounded border ${PRIORITY_COLOR[r.priority]}`}>{r.priority}</span>
-                          <span className="text-[10px] uppercase px-1.5 py-0.5 rounded border border-white/10 text-primary-foreground/60">{CATEGORY_LABEL[r.category]}</span>
+                          <span className="text-[10px] uppercase px-1.5 py-0.5 rounded border border-white/10 text-white/60">{CATEGORY_LABEL[r.category]}</span>
                           {score !== null && (
                             <span className="text-[10px] uppercase px-1.5 py-0.5 rounded border border-accent/30 bg-accent/10 text-accent">RICE {score}</span>
                           )}
                         </div>
-                        <p className="text-primary-foreground text-sm font-medium truncate text-neutral-950">{r.title}</p>
-                        <p className="text-primary-foreground/50 text-xs truncate mt-0.5">
+                        <p className="text-white text-sm font-medium truncate text-white">{r.title}</p>
+                        <p className="text-white/50 text-xs truncate mt-0.5">
                           {r.submitter_name} &middot; {r.submitter_email} &middot; {formatDistanceToNow(new Date(r.created_at), { addSuffix: true })}
                         </p>
                       </button>
@@ -354,13 +354,13 @@ export function InboxBody() {
               transition={{ type: 'tween', duration: 0.25 }}
               className="fixed right-0 top-0 bottom-0 w-full max-w-2xl bg-primary border-l border-white/10 z-50 overflow-y-auto">
               <div className="sticky top-0 bg-primary/95 backdrop-blur border-b border-white/10 px-6 py-4 flex items-center justify-between z-10">
-                <h2 className="text-primary-foreground font-semibold truncate">{open.title}</h2>
+                <h2 className="text-white font-semibold truncate">{open.title}</h2>
                 <div className="flex items-center gap-2">
                   <button onClick={copyPortalLink} title="Copy customer link"
-                    className="text-primary-foreground/60 hover:text-accent flex items-center gap-1 text-xs px-2 py-1 rounded-md border border-white/10">
+                    className="text-white/60 hover:text-accent flex items-center gap-1 text-xs px-2 py-1 rounded-md border border-white/10">
                     <LinkIcon className="w-3 h-3" /> Customer link
                   </button>
-                  <button onClick={() => setOpenId(null)} className="text-primary-foreground/60 hover:text-primary-foreground">
+                  <button onClick={() => setOpenId(null)} className="text-white/60 hover:text-white">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
@@ -377,7 +377,7 @@ export function InboxBody() {
                     className={`px-3 py-2 text-xs font-medium rounded-t-lg transition-colors ${
                       tab === t.id
                         ? 'bg-white/5 text-accent border-b-2 border-accent'
-                        : 'text-primary-foreground/60 hover:text-primary-foreground'
+                        : 'text-white/60 hover:text-white'
                     }`}>
                     {t.label}
                   </button>
@@ -387,7 +387,7 @@ export function InboxBody() {
               <div className="p-6 space-y-6">
                 {tab === 'details' && (
                   <>
-                    <div className="flex flex-wrap gap-3 text-xs text-primary-foreground/60">
+                    <div className="flex flex-wrap gap-3 text-xs text-white/60">
                       <span className="flex items-center gap-1"><UserIcon className="w-3 h-3" />{open.submitter_name}</span>
                       <a href={`mailto:${open.submitter_email}`} className="flex items-center gap-1 hover:text-accent">
                         <Mail className="w-3 h-3" />{open.submitter_email}
@@ -397,23 +397,23 @@ export function InboxBody() {
 
                     <div className="grid grid-cols-3 gap-3">
                       <div>
-                        <label className="text-xs text-primary-foreground/50 uppercase tracking-wider">Status</label>
+                        <label className="text-xs text-white/50 uppercase tracking-wider">Status</label>
                         <Select value={open.status} onValueChange={(v: Status) => updateField(open.id, { status: v }, { notifyStatus: true })}>
-                          <SelectTrigger className="mt-1 bg-white/5 border-white/10 text-primary-foreground"><SelectValue /></SelectTrigger>
+                          <SelectTrigger className="mt-1 bg-white/5 border-white/10 text-white"><SelectValue /></SelectTrigger>
                           <SelectContent>{STATUSES.map(s => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}</SelectContent>
                         </Select>
                       </div>
                       <div>
-                        <label className="text-xs text-primary-foreground/50 uppercase tracking-wider">Priority</label>
+                        <label className="text-xs text-white/50 uppercase tracking-wider">Priority</label>
                         <Select value={open.priority} onValueChange={(v: Priority) => updateField(open.id, { priority: v })}>
-                          <SelectTrigger className="mt-1 bg-white/5 border-white/10 text-primary-foreground"><SelectValue /></SelectTrigger>
+                          <SelectTrigger className="mt-1 bg-white/5 border-white/10 text-white"><SelectValue /></SelectTrigger>
                           <SelectContent>{PRIORITIES.map(p => <SelectItem key={p} value={p} className="capitalize">{p}</SelectItem>)}</SelectContent>
                         </Select>
                       </div>
                       <div>
-                        <label className="text-xs text-primary-foreground/50 uppercase tracking-wider">Category</label>
+                        <label className="text-xs text-white/50 uppercase tracking-wider">Category</label>
                         <Select value={open.category} onValueChange={(v: Category) => updateField(open.id, { category: v })}>
-                          <SelectTrigger className="mt-1 bg-white/5 border-white/10 text-primary-foreground"><SelectValue /></SelectTrigger>
+                          <SelectTrigger className="mt-1 bg-white/5 border-white/10 text-white"><SelectValue /></SelectTrigger>
                           <SelectContent>{CATEGORIES.map(c => <SelectItem key={c} value={c}>{CATEGORY_LABEL[c]}</SelectItem>)}</SelectContent>
                         </Select>
                       </div>
@@ -421,21 +421,21 @@ export function InboxBody() {
 
                     <button
                       onClick={() => updateField(open.id, { notify_on_status_change: !open.notify_on_status_change } as any)}
-                      className="flex items-center gap-2 text-xs text-primary-foreground/70 hover:text-accent">
+                      className="flex items-center gap-2 text-xs text-white/70 hover:text-accent">
                       {open.notify_on_status_change ? <Bell className="w-3 h-3" /> : <BellOff className="w-3 h-3" />}
                       {open.notify_on_status_change ? 'Customer is notified on status changes' : 'Status notifications off (silent moves)'}
                     </button>
 
                     <div>
-                      <label className="text-xs text-primary-foreground/50 uppercase tracking-wider">Description</label>
-                      <p className="mt-2 text-primary-foreground/80 text-sm whitespace-pre-wrap leading-relaxed bg-white/5 border border-white/10 rounded-xl p-4">
+                      <label className="text-xs text-white/50 uppercase tracking-wider">Description</label>
+                      <p className="mt-2 text-white/80 text-sm whitespace-pre-wrap leading-relaxed bg-white/5 border border-white/10 rounded-xl p-4">
                         {open.description}
                       </p>
                     </div>
 
                     <div className="border border-accent/20 bg-accent/[0.03] rounded-2xl p-4">
                       <div className="flex items-center justify-between mb-3">
-                        <h4 className="text-primary-foreground font-semibold text-sm">Idea Evaluation</h4>
+                        <h4 className="text-white font-semibold text-sm">Idea Evaluation</h4>
                         {(() => {
                           const s = ricePriority(open.impact_score, open.effort_score, open.value_score)
                           return s !== null && (
@@ -446,10 +446,10 @@ export function InboxBody() {
                       <div className="grid grid-cols-3 gap-3">
                         {(['impact_score','value_score','effort_score'] as const).map(field => (
                           <div key={field}>
-                            <label className="text-xs text-primary-foreground/50 capitalize">{field.replace('_score','')}</label>
+                            <label className="text-xs text-white/50 capitalize">{field.replace('_score','')}</label>
                             <Select value={open[field]?.toString() ?? ''}
                               onValueChange={(v) => updateField(open.id, { [field]: parseInt(v) } as any)}>
-                              <SelectTrigger className="mt-1 bg-white/5 border-white/10 text-primary-foreground"><SelectValue placeholder="-" /></SelectTrigger>
+                              <SelectTrigger className="mt-1 bg-white/5 border-white/10 text-white"><SelectValue placeholder="-" /></SelectTrigger>
                               <SelectContent>
                                 {Array.from({ length: 10 }, (_, i) => i + 1).map(n => (
                                   <SelectItem key={n} value={n.toString()}>{n}</SelectItem>
@@ -459,17 +459,17 @@ export function InboxBody() {
                           </div>
                         ))}
                       </div>
-                      <p className="text-[11px] text-primary-foreground/40 mt-3">Score = (Impact + Value) / Effort &times; 10. Higher = build sooner.</p>
+                      <p className="text-[11px] text-white/40 mt-3">Score = (Impact + Value) / Effort &times; 10. Higher = build sooner.</p>
                     </div>
                   </>
                 )}
 
                 {tab === 'messages' && (
                   <div className="space-y-3">
-                    <p className="text-xs text-primary-foreground/50">Messages are emailed to the customer and visible on their request page.</p>
+                    <p className="text-xs text-white/50">Messages are emailed to the customer and visible on their request page.</p>
                     <div className="space-y-2 max-h-[50vh] overflow-y-auto">
                       {messages.length === 0 ? (
-                        <p className="text-primary-foreground/40 text-sm text-center py-6">No messages yet. Start the conversation below.</p>
+                        <p className="text-white/40 text-sm text-center py-6">No messages yet. Start the conversation below.</p>
                       ) : messages.map(m => (
                         <div key={m.id} className={`rounded-xl p-3 border ${
                           m.author_type === 'staff' ? 'bg-accent/10 border-accent/30 ml-8'
@@ -479,19 +479,19 @@ export function InboxBody() {
                           <p className={`text-[10px] uppercase tracking-wider mb-1 ${
                             m.author_type === 'staff' ? 'text-accent'
                             : m.author_type === 'customer' ? 'text-blue-400'
-                            : 'text-primary-foreground/40'
+                            : 'text-white/40'
                           }`}>
                             {m.author_type === 'staff' ? 'You' : m.author_type === 'customer' ? open.submitter_name : 'System'}
                             {' · '}{formatDistanceToNow(new Date(m.created_at), { addSuffix: true })}
                           </p>
-                          <p className="text-primary-foreground/90 text-sm whitespace-pre-wrap">{m.body}</p>
+                          <p className="text-white/90 text-sm whitespace-pre-wrap">{m.body}</p>
                         </div>
                       ))}
                     </div>
                     <div className="flex gap-2 pt-2 border-t border-white/10">
                       <textarea value={msgDraft} onChange={(e) => setMsgDraft(e.target.value)}
                         placeholder={`Write to ${open.submitter_name}...`} rows={3}
-                        className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-primary-foreground text-sm placeholder:text-primary-foreground/40 focus:outline-none focus:border-accent resize-none" />
+                        className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-accent resize-none" />
                       <Button onClick={sendMessage} disabled={!msgDraft.trim() || sendingMsg} className="btn-electric self-end">
                         <Send className="w-4 h-4 mr-1" /> Send
                       </Button>
@@ -503,21 +503,21 @@ export function InboxBody() {
                   <div className="space-y-4">
                     <div className="space-y-2">
                       {quotes.length === 0 ? (
-                        <p className="text-primary-foreground/40 text-sm text-center py-4">No quotes yet.</p>
+                        <p className="text-white/40 text-sm text-center py-4">No quotes yet.</p>
                       ) : quotes.map(q => (
                         <div key={q.id} className="bg-white/5 border border-white/10 rounded-xl p-3">
                           <div className="flex items-center justify-between gap-2 mb-1">
-                            <p className="text-primary-foreground font-medium text-sm">{q.title}</p>
+                            <p className="text-white font-medium text-sm">{q.title}</p>
                             <span className={`text-[10px] uppercase px-2 py-0.5 rounded border ${
                               q.status === 'accepted' ? 'border-accent/30 bg-accent/10 text-accent'
                               : q.status === 'declined' ? 'border-red-500/30 bg-red-500/10 text-red-400'
                               : q.status === 'sent' ? 'border-yellow-500/30 bg-yellow-500/10 text-yellow-400'
-                              : 'border-white/10 text-primary-foreground/60'
+                              : 'border-white/10 text-white/60'
                             }`}>{q.status}</span>
                           </div>
                           <p className="text-accent font-bold">{formatCurrency(q.total_cents, q.currency)}</p>
-                          {q.notes && <p className="text-primary-foreground/60 text-xs mt-1 whitespace-pre-wrap">{q.notes}</p>}
-                          <p className="text-primary-foreground/40 text-[10px] mt-2">
+                          {q.notes && <p className="text-white/60 text-xs mt-1 whitespace-pre-wrap">{q.notes}</p>}
+                          <p className="text-white/40 text-[10px] mt-2">
                             Sent {q.sent_at ? formatDistanceToNow(new Date(q.sent_at), { addSuffix: true }) : '-'}
                             {q.responded_at && ` · responded ${formatDistanceToNow(new Date(q.responded_at), { addSuffix: true })}`}
                           </p>
@@ -526,22 +526,22 @@ export function InboxBody() {
                     </div>
 
                     <div className="border border-accent/20 bg-accent/[0.03] rounded-2xl p-4 space-y-3">
-                      <h4 className="text-primary-foreground font-semibold text-sm">New quote</h4>
+                      <h4 className="text-white font-semibold text-sm">New quote</h4>
                       <Input placeholder="Quote title (e.g., AI tutor MVP build)"
                         value={quoteDraft.title}
                         onChange={(e) => setQuoteDraft({ ...quoteDraft, title: e.target.value })}
-                        className="bg-white/5 border-white/10 text-primary-foreground" />
+                        className="bg-white/5 border-white/10 text-white" />
                       <div className="flex items-center gap-2">
-                        <span className="text-primary-foreground/60 text-sm">EUR</span>
+                        <span className="text-white/60 text-sm">EUR</span>
                         <Input type="number" min="0" step="1" placeholder="Total amount"
                           value={quoteDraft.total}
                           onChange={(e) => setQuoteDraft({ ...quoteDraft, total: e.target.value })}
-                          className="bg-white/5 border-white/10 text-primary-foreground" />
+                          className="bg-white/5 border-white/10 text-white" />
                       </div>
                       <textarea placeholder="Notes (optional, shown to the customer)"
                         rows={3} value={quoteDraft.notes}
                         onChange={(e) => setQuoteDraft({ ...quoteDraft, notes: e.target.value })}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-primary-foreground text-sm placeholder:text-primary-foreground/40 focus:outline-none focus:border-accent resize-none" />
+                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-accent resize-none" />
                       <Button onClick={createAndSendQuote} disabled={creatingQuote || !quoteDraft.title.trim() || !quoteDraft.total}
                         className="btn-electric w-full">
                         <Send className="w-4 h-4 mr-1" />
@@ -553,21 +553,21 @@ export function InboxBody() {
 
                 {tab === 'notes' && (
                   <div className="space-y-3">
-                    <p className="text-xs text-primary-foreground/50">Internal notes are only visible to staff. Not sent to the customer.</p>
+                    <p className="text-xs text-white/50">Internal notes are only visible to staff. Not sent to the customer.</p>
                     <div className="space-y-2 max-h-[50vh] overflow-y-auto">
                       {notes.length === 0 ? (
-                        <p className="text-primary-foreground/40 text-sm">No notes yet.</p>
+                        <p className="text-white/40 text-sm">No notes yet.</p>
                       ) : notes.map(n => (
                         <div key={n.id} className="bg-white/5 border border-white/10 rounded-xl p-3">
-                          <p className="text-primary-foreground/80 text-sm whitespace-pre-wrap">{n.body}</p>
-                          <p className="text-primary-foreground/40 text-[10px] mt-1">{formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}</p>
+                          <p className="text-white/80 text-sm whitespace-pre-wrap">{n.body}</p>
+                          <p className="text-white/40 text-[10px] mt-1">{formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}</p>
                         </div>
                       ))}
                     </div>
                     <div className="flex gap-2">
                       <textarea value={noteDraft} onChange={(e) => setNoteDraft(e.target.value)}
                         placeholder="Add an internal note..." rows={2}
-                        className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-primary-foreground text-sm placeholder:text-primary-foreground/40 focus:outline-none focus:border-accent resize-none" />
+                        className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-accent resize-none" />
                       <Button onClick={addNote} disabled={!noteDraft.trim()} className="btn-electric self-end">
                         <Send className="w-4 h-4" />
                       </Button>

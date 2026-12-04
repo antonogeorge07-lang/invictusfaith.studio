@@ -346,3 +346,31 @@ html {
     transform: none;
   }
 }
+
+/* Owner Console high-contrast dark theme */
+.admin-console {
+  --background: #0A0E14;
+  --foreground: #F8FAFC;
+  --card: #121821;
+  --card-foreground: #F8FAFC;
+  --popover: #121821;
+  --popover-foreground: #F8FAFC;
+  --secondary: #1A222E;
+  --secondary-foreground: #F8FAFC;
+  --muted: #1A222E;
+  --muted-foreground: #94A3B8;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: #161E29;
+  --input-background: #161E29;
+}
+
+.admin-console .glass-card,
+.admin-console .bg-white {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  color: #F8FAFC;
+}
+
+.admin-console p {
+  color: inherit;
+}

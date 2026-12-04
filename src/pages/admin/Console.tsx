@@ -40,7 +40,7 @@ export default function AdminConsole() {
                 key={t.id}
                 onClick={() => setTab(t.id)}
                 className={`relative px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition-colors ${
-                  active ? 'text-primary' : 'text-primary-foreground/60 hover:text-primary-foreground'
+                  active ? 'text-primary' : 'text-white/60 hover:text-white'
                 }`}
               >
                 {active && (

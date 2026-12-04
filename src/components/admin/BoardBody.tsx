@@ -28,14 +28,14 @@ function Card({ r }: { r: RequestRow }) {
     <div ref={setNodeRef} style={style} {...attributes} {...listeners}
       className="bg-white/5 border border-white/10 hover:border-accent/40 rounded-xl p-3 cursor-grab active:cursor-grabbing transition-colors">
       <div className="flex items-start gap-2">
-        <GripVertical className="w-3 h-3 text-primary-foreground/30 mt-1 shrink-0" />
+        <GripVertical className="w-3 h-3 text-white/30 mt-1 shrink-0" />
         <div className="min-w-0 flex-1">
-          <p className="text-primary-foreground text-sm font-medium line-clamp-2">{r.title}</p>
+          <p className="text-white text-sm font-medium line-clamp-2">{r.title}</p>
           <div className="flex flex-wrap gap-1 mt-2">
             <span className={`text-[9px] uppercase px-1.5 py-0.5 rounded border ${PRIORITY_COLOR[r.priority]}`}>{r.priority}</span>
-            <span className="text-[9px] uppercase px-1.5 py-0.5 rounded border border-white/10 text-primary-foreground/50">{CATEGORY_LABEL[r.category]}</span>
+            <span className="text-[9px] uppercase px-1.5 py-0.5 rounded border border-white/10 text-white/50">{CATEGORY_LABEL[r.category]}</span>
           </div>
-          <p className="text-primary-foreground/40 text-[10px] mt-2 truncate">{r.submitter_name}</p>
+          <p className="text-white/40 text-[10px] mt-2 truncate">{r.submitter_name}</p>
         </div>
       </div>
     </div>
@@ -48,14 +48,14 @@ function Column({ status, items }: { status: Status; items: RequestRow[] }) {
     <div className="flex flex-col w-72 shrink-0">
       <div className="flex items-center justify-between mb-3 px-1">
         <span className={`text-xs uppercase px-2 py-1 rounded-md border ${STATUS_COLOR[status]}`}>{STATUS_LABEL[status]}</span>
-        <span className="text-primary-foreground/40 text-xs">{items.length}</span>
+        <span className="text-white/40 text-xs">{items.length}</span>
       </div>
       <div ref={setNodeRef}
         className={`flex-1 min-h-[400px] glass-card rounded-2xl p-3 space-y-2 border transition-colors ${
           isOver ? 'border-accent/50 bg-accent/5' : 'border-white/10'
         }`}>
         {items.length === 0 && (
-          <p className="text-primary-foreground/30 text-xs text-center py-8">Drop here</p>
+          <p className="text-white/30 text-xs text-center py-8">Drop here</p>
         )}
         {items.map(r => <Card key={r.id} r={r} />)}
       </div>
@@ -104,7 +104,7 @@ export function BoardBody() {
     else { toast.success(`Moved to ${STATUS_LABEL[newStatus]}`); notifyStatusChange(req, newStatus) }
   }
 
-  if (loading) return <div className="text-primary-foreground/60 text-center py-12">Loading...</div>
+  if (loading) return <div className="text-white/60 text-center py-12">Loading...</div>
 
   return (
     <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
@@ -118,7 +118,7 @@ export function BoardBody() {
       <DragOverlay>
         {activeReq && (
           <div className="bg-primary border-2 border-accent rounded-xl p-3 shadow-2xl rotate-3 w-72">
-            <p className="text-primary-foreground text-sm font-medium">{activeReq.title}</p>
+            <p className="text-white text-sm font-medium">{activeReq.title}</p>
           </div>
         )}
       </DragOverlay>

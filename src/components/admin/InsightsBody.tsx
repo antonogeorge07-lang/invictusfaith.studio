@@ -72,7 +72,7 @@ export function InsightsBody() {
               key={p.id}
               onClick={() => setSelected(p)}
               className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                selected?.id === p.id ? 'bg-accent/20 text-primary-foreground' : 'text-primary-foreground/70 hover:bg-white/5'
+                selected?.id === p.id ? 'bg-accent/20 text-white' : 'text-white/70 hover:bg-white/5'
               }`}
             >
               <div className="flex items-center gap-2">
@@ -81,46 +81,46 @@ export function InsightsBody() {
               </div>
             </button>
           ))}
-          {!posts.length && <p className="text-xs text-primary-foreground/40 px-3 py-4">No posts yet.</p>}
+          {!posts.length && <p className="text-xs text-white/40 px-3 py-4">No posts yet.</p>}
         </div>
       </aside>
 
       {!selected ? (
-        <div className="glass-card rounded-2xl p-12 bg-white/5 border border-white/10 text-center text-primary-foreground/60">
+        <div className="glass-card rounded-2xl p-12 bg-white/5 border border-white/10 text-center text-white/60">
           Select a post or create a new one.
         </div>
       ) : (
         <div className="glass-card rounded-2xl p-6 bg-white/5 border border-white/10 space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <label className="block">
-              <span className="text-xs uppercase tracking-wider text-primary-foreground/60">Title</span>
+              <span className="text-xs uppercase tracking-wider text-white/60">Title</span>
               <input value={selected.title} onChange={e => setSelected({ ...selected, title: e.target.value })}
-                className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-primary-foreground" />
+                className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white" />
             </label>
             <label className="block">
-              <span className="text-xs uppercase tracking-wider text-primary-foreground/60">Slug</span>
+              <span className="text-xs uppercase tracking-wider text-white/60">Slug</span>
               <input value={selected.slug} onChange={e => setSelected({ ...selected, slug: e.target.value })}
-                className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-primary-foreground font-mono text-sm" />
+                className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white font-mono text-sm" />
             </label>
           </div>
           <label className="block">
-            <span className="text-xs uppercase tracking-wider text-primary-foreground/60">Excerpt</span>
+            <span className="text-xs uppercase tracking-wider text-white/60">Excerpt</span>
             <textarea value={selected.excerpt ?? ''} onChange={e => setSelected({ ...selected, excerpt: e.target.value })}
-              rows={2} className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-primary-foreground" />
+              rows={2} className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white" />
           </label>
           <label className="block">
-            <span className="text-xs uppercase tracking-wider text-primary-foreground/60">Cover URL</span>
+            <span className="text-xs uppercase tracking-wider text-white/60">Cover URL</span>
             <input value={selected.cover_url ?? ''} onChange={e => setSelected({ ...selected, cover_url: e.target.value })}
-              className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-primary-foreground text-sm" />
+              className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm" />
           </label>
           <label className="block">
-            <span className="text-xs uppercase tracking-wider text-primary-foreground/60">Body (Markdown)</span>
+            <span className="text-xs uppercase tracking-wider text-white/60">Body (Markdown)</span>
             <textarea value={selected.body_md} onChange={e => setSelected({ ...selected, body_md: e.target.value })}
-              rows={18} className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-primary-foreground font-mono text-sm" />
+              rows={18} className="mt-1 w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white font-mono text-sm" />
           </label>
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <select value={selected.status} onChange={e => setSelected({ ...selected, status: e.target.value as any })}
-              className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-primary-foreground text-sm">
+              className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm">
               <option value="draft">Draft</option>
               <option value="published">Published</option>
             </select>
@@ -134,7 +134,7 @@ export function InsightsBody() {
             )}
             {selected.slug && selected.status === 'published' && (
               <a href={`/insights/${selected.slug}`} target="_blank" rel="noopener noreferrer"
-                className="text-sm text-primary-foreground/60 hover:text-accent ml-auto">View</a>
+                className="text-sm text-white/60 hover:text-accent ml-auto">View</a>
             )}
           </div>
         </div>
